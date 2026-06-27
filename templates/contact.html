@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Page</title>
+</head>
+<body>
+
+<h1>Contact Page</h1>
+
+<hr>
+
+<a href="/">Home</a> |
+<a href="/about/">About</a> |
+<a href="/contact/">Contact</a> |
+<a href="/register/">Register</a> |
+<a href="/login/">Login</a>
+
+<hr>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Email :</label>
+    <input type="email" name="email" required>
+    <br><br>
+
+    <label>Phone Number :</label>
+    <input type="text" name="phone" required>
+    <br><br>
+
+    <label>Address :</label><br>
+    <textarea name="address" rows="4" cols="30" required></textarea>
+    <br><br>
+
+    <input type="submit" value="Submit">
+</form>
+
+{% if data %}
+<hr>
+<h2>Contact Details</h2>
+
+<p><b>Email :</b> {{ data.email }}</p>
+<p><b>Phone Number :</b> {{ data.phone }}</p>
+<p><b>Address :</b> {{ data.address }}</p>
+{% endif %}
+
+</body>
+</html>

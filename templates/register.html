@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+
+<style>
+
+.errorlist{
+color:red;
+list-style:none;
+padding:0;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>Registration Form</h1>
+
+<a href="/">Home</a> |
+<a href="/about/">About</a> |
+<a href="/contact/">Contact</a> |
+<a href="/register/">Register</a> |
+<a href="/login/">Login</a>
+
+<hr>
+
+<form method="post">
+
+{% csrf_token %}
+
+<p>
+Username:
+{{ form.username }}
+{{ form.username.errors }}
+</p>
+
+<p>
+Email:
+{{ form.email }}
+{{ form.email.errors }}
+</p>
+
+<p>
+Mobile:
+{{ form.mobile }}
+{{ form.mobile.errors }}
+</p>
+
+<p>
+Password:
+{{ form.password }}
+{{ form.password.errors }}
+</p>
+
+<button type="submit">
+Register
+</button>
+
+</form>
+
+</body>
+</html>
